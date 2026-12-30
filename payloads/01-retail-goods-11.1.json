@@ -1,0 +1,32 @@
+{
+  "invoice_type_code": "11.1",
+  "billing_book_id": "{{billing_book_id}}",
+  "payment_method_type": 3,
+  "counterpart": {
+    "name": "Ιδιώτης πελάτης",
+    "country_code": "GR",
+    "city": "ΑΘΗΝΑ",
+    "street": "ΕΡΜΟΥ",
+    "number": "12",
+    "postal_code": "10563"
+  },
+  "invoice_lines": [
+    {
+      "line_number": 1,
+      "name": "Τροφή ζώων",
+      "quantity": 2,
+      "quantity_type": 1,
+      "unit_price": 12.5,
+      "vat_rate": 24,
+      "classification_category": "category1_1",
+      "classification_type": "E3_561_003",
+      "net_total_price": 25.0,
+      "vat_total": 6.0,
+      "subtotal": 31.0
+    }
+  ],
+  "net_total_amount": 25.0,
+  "vat_total_amount": 6.0,
+  "total_amount": 31.0,
+  "payable_total_amount": 31.0
+}

@@ -1,0 +1,33 @@
+{
+  "invoice_type_code": "2.1",
+  "billing_book_id": "{{billing_book_id}}",
+  "payment_method_type": 1,
+  "net_total_amount": 300.0,
+  "vat_total_amount": 72.0,
+  "total_amount": 372.0,
+  "payable_total_amount": 372.0,
+  "counterpart": {
+    "name": "ΠΕΛΑΤΗΣ Α.Ε.",
+    "country_code": "GR",
+    "vat": "123456783",
+    "city": "ΑΘΗΝΑ",
+    "street": "ΠΑΤΗΣΙΩΝ",
+    "number": "112",
+    "postal_code": "11257"
+  },
+  "invoice_lines": [
+    {
+      "line_number": 1,
+      "name": "Παροχή υπηρεσίας μηνός",
+      "quantity": 1,
+      "quantity_type": 1,
+      "unit_price": 300.0,
+      "net_total_price": 300.0,
+      "vat_rate": 24,
+      "vat_total": 72.0,
+      "subtotal": 372.0,
+      "classification_category": "category1_3",
+      "classification_type": "E3_561_001"
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "invoice_type_code": "11.1",
+  "billing_book_id": "{{billing_book_id}}",
+  "payment_method_type": 3,
+  "counterpart": {
+    "name": "Private customer",
+    "country_code": "GB",
+    "city": "LONDON",
+    "street": "EXAMPLE STREET",
+    "number": "1",
+    "postal_code": "W1D 1AN"
+  },
+  "net_total_amount": 110.0,
+  "vat_total_amount": 0,
+  "total_amount": 110.0,
+  "payable_total_amount": 110.0,
+  "invoice_lines": [
+    {
+      "line_number": 1,
+      "name": "Εμπορεύματα",
+      "quantity": 1,
+      "quantity_type": 1,
+      "unit_price": 100.0,
+      "net_total_price": 100.0,
+      "vat_rate": 0,
+      "vat_exemption_code": 8,
+      "vat_total": 0,
+      "subtotal": 100.0,
+      "classification_category": "category1_1",
+      "classification_type": "E3_561_006"
+    },
+    {
+      "line_number": 2,
+      "name": "Μεταφορικά",
+      "quantity": 1,
+      "quantity_type": 1,
+      "unit_price": 10.0,
+      "net_total_price": 10.0,
+      "vat_rate": 0,
+      "vat_exemption_code": 8,
+      "vat_total": 0,
+      "subtotal": 10.0,
+      "classification_category": "category1_3",
+      "classification_type": "E3_561_006"
+    }
+  ]
+}

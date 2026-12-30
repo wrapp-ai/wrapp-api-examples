@@ -1,0 +1,25 @@
+{
+  "invoice_type_code": "11.1",
+  "billing_book_id": "{{billing_book_id}}",
+  "payment_method_type": 3,
+  "pos_device_id": "{{pos_device_id}}",
+  "invoice_lines": [
+    {
+      "line_number": 1,
+      "name": "Είδη λιανικής",
+      "quantity": 2,
+      "quantity_type": 1,
+      "unit_price": 10.08,
+      "net_total_price": 20.16,
+      "vat_rate": 24,
+      "vat_total": 4.84,
+      "subtotal": 25.0,
+      "classification_category": "category1_1",
+      "classification_type": "E3_561_003"
+    }
+  ],
+  "net_total_amount": 20.16,
+  "vat_total_amount": 4.84,
+  "total_amount": 25.0,
+  "payable_total_amount": 25.0
+}

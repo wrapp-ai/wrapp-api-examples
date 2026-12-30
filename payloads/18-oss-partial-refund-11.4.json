@@ -1,0 +1,51 @@
+{
+  "invoice_type_code": "11.4",
+  "billing_book_id": "{{billing_book_id}}",
+  "payment_method_type": 3,
+  "correlated_invoices": [
+    "{{original_mark}}"
+  ],
+  "counterpart": {
+    "name": "Private customer",
+    "country_code": "CY",
+    "city": "LIMASSOL",
+    "street": "EXAMPLE STREET",
+    "number": "1",
+    "postal_code": "3030"
+  },
+  "invoice_lines": [
+    {
+      "line_number": 1,
+      "name": "Partial refund monthly subscription EU consumer OSS",
+      "quantity": 1,
+      "quantity_type": 1,
+      "unit_price": 8.4,
+      "net_total_price": 8.4,
+      "vat_rate": 0,
+      "vat_exemption_code": 30,
+      "vat_total": 0,
+      "subtotal": 8.4,
+      "classification_category": "category1_3",
+      "classification_type": "E3_561_003",
+      "discount_option": true
+    },
+    {
+      "line_number": 2,
+      "name": "Refund VAT of member state CY 19%",
+      "quantity": 1,
+      "quantity_type": 1,
+      "unit_price": 1.6,
+      "net_total_price": 1.6,
+      "vat_rate": 0,
+      "vat_exemption_code": 30,
+      "vat_total": 0,
+      "subtotal": 1.6,
+      "classification_category": "category1_95",
+      "classification_type": "_"
+    }
+  ],
+  "net_total_amount": 10.0,
+  "vat_total_amount": 0,
+  "total_amount": 10.0,
+  "payable_total_amount": 10.0
+}

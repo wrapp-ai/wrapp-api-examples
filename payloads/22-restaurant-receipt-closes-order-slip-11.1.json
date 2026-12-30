@@ -1,0 +1,45 @@
+{
+  "invoice_type_code": "11.1",
+  "billing_book_id": "{{billing_book_id}}",
+  "correlated_invoices": [
+    "{{original_mark}}"
+  ],
+  "catering_table_id": "{{catering_table_id}}",
+  "payment_method_type": 3,
+  "counterpart": {
+    "name": "Ιδιώτης πελάτης",
+    "country_code": "GR"
+  },
+  "invoice_lines": [
+    {
+      "line_number": 1,
+      "name": "Μπριάμ",
+      "quantity": 2,
+      "quantity_type": 1,
+      "unit_price": 8.85,
+      "vat_rate": 13,
+      "classification_category": "category1_1",
+      "classification_type": "E3_561_003",
+      "net_total_price": 17.7,
+      "vat_total": 2.3,
+      "subtotal": 20.0
+    },
+    {
+      "line_number": 2,
+      "name": "Νερό 1lt",
+      "quantity": 1,
+      "quantity_type": 1,
+      "unit_price": 1.41,
+      "vat_rate": 24,
+      "classification_category": "category1_1",
+      "classification_type": "E3_561_003",
+      "net_total_price": 1.41,
+      "vat_total": 0.69,
+      "subtotal": 2.1
+    }
+  ],
+  "net_total_amount": 19.11,
+  "vat_total_amount": 2.99,
+  "total_amount": 22.1,
+  "payable_total_amount": 22.1
+}

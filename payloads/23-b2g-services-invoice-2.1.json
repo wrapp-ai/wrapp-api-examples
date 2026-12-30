@@ -1,0 +1,46 @@
+{
+  "invoice_type_code": "2.1",
+  "billing_book_id": "{{billing_book_id}}",
+  "payment_method_type": 1,
+  "net_total_amount": 1000.0,
+  "vat_total_amount": 240.0,
+  "total_amount": 1240.0,
+  "payable_total_amount": 1240.0,
+  "counterpart": {
+    "name": "ΔΗΜΟΣΙΟΣ ΦΟΡΕΑΣ",
+    "country_code": "GR",
+    "vat": "{{public_body_vat}}",
+    "city": "ΑΘΗΝΑ",
+    "street": "ΠΑΤΗΣΙΩΝ",
+    "number": "112",
+    "postal_code": "11257"
+  },
+  "invoice_lines": [
+    {
+      "line_number": 1,
+      "name": "Υπηρεσίες καθαριότητας",
+      "quantity": 1,
+      "quantity_type": 1,
+      "unit_price": 1000.0,
+      "net_total_price": 1000.0,
+      "vat_rate": 24,
+      "vat_total": 240.0,
+      "subtotal": 1240.0,
+      "cpv_code": "90910000-9",
+      "classification_category": "category1_3",
+      "classification_type": "E3_561_001"
+    }
+  ],
+  "b2g": true,
+  "b2g_contracting_authority_id": "{{aaht_code}}",
+  "b2g_contract_identifier": "{{adam}}",
+  "b2g_budget_type": 1,
+  "b2g_budget_identifier": "{{ada}}",
+  "b2g_payment_details": "Επί πιστώσει",
+  "b2g_due_date": "{{due_date}}",
+  "delivery_address_party_name": "ΔΗΜΟΣΙΟΣ ΦΟΡΕΑΣ",
+  "delivery_address_street": "ΠΑΤΗΣΙΩΝ",
+  "delivery_address_street_number": "112",
+  "delivery_address_city": "ΑΘΗΝΑ",
+  "delivery_address_postal_code": "11257"
+}

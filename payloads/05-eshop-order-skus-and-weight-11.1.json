@@ -1,0 +1,47 @@
+{
+  "invoice_type_code": "11.1",
+  "billing_book_id": "{{billing_book_id}}",
+  "payment_method_type": 3,
+  "counterpart": {
+    "name": "Ιδιώτης πελάτης",
+    "country_code": "GR",
+    "city": "ΑΘΗΝΑ",
+    "street": "ΕΡΜΟΥ",
+    "number": "12",
+    "postal_code": "10563"
+  },
+  "invoice_lines": [
+    {
+      "line_number": 1,
+      "name": "Κερί σόγιας 200gr",
+      "code": "CNDL-SOY-200",
+      "quantity": 2,
+      "quantity_type": 1,
+      "unit_price": 12.5,
+      "vat_rate": 24,
+      "classification_category": "category1_1",
+      "classification_type": "E3_561_003",
+      "net_total_price": 25.0,
+      "vat_total": 6.0,
+      "subtotal": 31.0
+    },
+    {
+      "line_number": 2,
+      "name": "Αποξηραμένα άνθη χύμα",
+      "code": "FLW-DRY-BULK",
+      "quantity": 0.43,
+      "quantity_type": 2,
+      "unit_price": 18.0,
+      "vat_rate": 24,
+      "classification_category": "category1_1",
+      "classification_type": "E3_561_003",
+      "net_total_price": 7.74,
+      "vat_total": 1.86,
+      "subtotal": 9.6
+    }
+  ],
+  "net_total_amount": 32.74,
+  "vat_total_amount": 7.86,
+  "total_amount": 40.6,
+  "payable_total_amount": 40.6
+}

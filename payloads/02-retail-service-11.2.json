@@ -1,0 +1,32 @@
+{
+  "invoice_type_code": "11.2",
+  "billing_book_id": "{{billing_book_id}}",
+  "payment_method_type": 3,
+  "counterpart": {
+    "name": "Ιδιώτης πελάτης",
+    "country_code": "GR",
+    "city": "ΑΘΗΝΑ",
+    "street": "ΕΡΜΟΥ",
+    "number": "12",
+    "postal_code": "10563"
+  },
+  "invoice_lines": [
+    {
+      "line_number": 1,
+      "name": "Παροχή υπηρεσίας",
+      "quantity": 1,
+      "quantity_type": 1,
+      "unit_price": 50.0,
+      "vat_rate": 24,
+      "classification_category": "category1_3",
+      "classification_type": "E3_561_003",
+      "net_total_price": 50.0,
+      "vat_total": 12.0,
+      "subtotal": 62.0
+    }
+  ],
+  "net_total_amount": 50.0,
+  "vat_total_amount": 12.0,
+  "total_amount": 62.0,
+  "payable_total_amount": 62.0
+}

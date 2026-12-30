@@ -1,0 +1,48 @@
+{
+  "invoice_type_code": "11.1",
+  "billing_book_id": "{{billing_book_id}}",
+  "payment_method_type": 3,
+  "counterpart": {
+    "name": "Private customer",
+    "country_code": "IT",
+    "city": "MILANO",
+    "street": "VIA ROMA",
+    "number": "1",
+    "postal_code": "20121"
+  },
+  "net_total_amount": 122.0,
+  "vat_total_amount": 0,
+  "total_amount": 122.0,
+  "payable_total_amount": 122.0,
+  "invoice_lines": [
+    {
+      "line_number": 1,
+      "name": "Πώληση αγαθών εξ αποστάσεως (OSS)",
+      "quantity": 1,
+      "quantity_type": 1,
+      "unit_price": 100.0,
+      "net_total_price": 100.0,
+      "vat_rate": 0,
+      "vat_exemption_code": 30,
+      "vat_total": 0,
+      "subtotal": 100.0,
+      "classification_category": "category1_1",
+      "classification_type": "E3_561_003",
+      "discount_option": true
+    },
+    {
+      "line_number": 2,
+      "name": "ΦΠΑ χώρας προορισμού (IT 22%)",
+      "quantity": 1,
+      "quantity_type": 1,
+      "unit_price": 22.0,
+      "net_total_price": 22.0,
+      "vat_rate": 0,
+      "vat_exemption_code": 30,
+      "vat_total": 0,
+      "subtotal": 22.0,
+      "classification_category": "category1_95",
+      "classification_type": "_"
+    }
+  ]
+}

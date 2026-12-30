@@ -1,0 +1,28 @@
+{
+  "invoice_type_code": "11.2",
+  "billing_book_id": "{{billing_book_id}}",
+  "payment_method_type": 3,
+  "counterpart": {
+    "name": "Ιδιώτης πελάτης",
+    "country_code": "GR"
+  },
+  "invoice_lines": [
+    {
+      "line_number": 1,
+      "name": "Μηνιαία συνδρομή",
+      "quantity": 1,
+      "quantity_type": 1,
+      "unit_price": 3.23,
+      "vat_rate": 24,
+      "classification_category": "category1_3",
+      "classification_type": "E3_561_003",
+      "net_total_price": 3.23,
+      "vat_total": 0.77,
+      "subtotal": 4.0
+    }
+  ],
+  "net_total_amount": 3.23,
+  "vat_total_amount": 0.77,
+  "total_amount": 4.0,
+  "payable_total_amount": 4.0
+}

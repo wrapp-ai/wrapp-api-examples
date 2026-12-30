@@ -1,0 +1,42 @@
+{
+  "invoice_type_code": "9.3",
+  "billing_book_id": "{{billing_book_id}}",
+  "payment_method_type": 1,
+  "counterpart": {
+    "name": "ΠΕΛΑΤΗΣ Α.Ε.",
+    "country_code": "GR",
+    "vat": "123456783",
+    "city": "ΑΘΗΝΑ",
+    "street": "ΠΑΤΗΣΙΩΝ",
+    "number": "112",
+    "postal_code": "11257"
+  },
+  "invoice_lines": [
+    {
+      "line_number": 1,
+      "name": "Εμπορεύματα προς αποστολή",
+      "quantity": 1,
+      "quantity_type": 1,
+      "unit_price": 0.0,
+      "vat_rate": 24,
+      "classification_category": "category3",
+      "classification_type": "_"
+    }
+  ],
+  "delivery_detail": {
+    "dispatch_date": "{{dispatch_date}}",
+    "dispatch_time": "{{dispatch_time}}",
+    "vehicle_number": "ABC1234",
+    "purpose_of_movement": "1",
+    "issuer_of_movement": "ΚΑΤΑΣΤΗΜΑ",
+    "from_address": "ΕΡΜΟΥ",
+    "from_number": "12",
+    "from_city": "ΑΘΗΝΑ",
+    "from_zipcode": "10563",
+    "to_address": "ΠΑΤΗΣΙΩΝ",
+    "to_number": "112",
+    "to_city": "ΑΘΗΝΑ",
+    "to_zipcode": "11257"
+  },
+  "is_delivery_note": true
+}

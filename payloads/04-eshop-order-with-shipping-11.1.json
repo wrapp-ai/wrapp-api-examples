@@ -1,0 +1,60 @@
+{
+  "invoice_type_code": "11.1",
+  "billing_book_id": "{{billing_book_id}}",
+  "payment_method_type": 3,
+  "counterpart": {
+    "name": "Ιδιώτης πελάτης",
+    "country_code": "GR",
+    "city": "ΑΘΗΝΑ",
+    "street": "ΕΡΜΟΥ",
+    "number": "12",
+    "postal_code": "10563"
+  },
+  "invoice_lines": [
+    {
+      "line_number": 1,
+      "name": "Κάλτσες βαμβακερές",
+      "code": "SOCK-COT-01",
+      "quantity": 2,
+      "quantity_type": 1,
+      "unit_price": 8.0,
+      "vat_rate": 24,
+      "classification_category": "category1_1",
+      "classification_type": "E3_561_003",
+      "net_total_price": 16.0,
+      "vat_total": 3.84,
+      "subtotal": 19.84
+    },
+    {
+      "line_number": 2,
+      "name": "Μέλι θυμαρίσιο 450gr",
+      "code": "HONEY-450",
+      "quantity": 1,
+      "quantity_type": 1,
+      "unit_price": 9.0,
+      "vat_rate": 13,
+      "classification_category": "category1_1",
+      "classification_type": "E3_561_003",
+      "net_total_price": 9.0,
+      "vat_total": 1.17,
+      "subtotal": 10.17
+    },
+    {
+      "line_number": 3,
+      "name": "Μεταφορικά",
+      "quantity": 1,
+      "quantity_type": 1,
+      "unit_price": 3.5,
+      "vat_rate": 24,
+      "classification_category": "category1_3",
+      "classification_type": "E3_561_003",
+      "net_total_price": 3.5,
+      "vat_total": 0.84,
+      "subtotal": 4.34
+    }
+  ],
+  "net_total_amount": 28.5,
+  "vat_total_amount": 5.85,
+  "total_amount": 34.35,
+  "payable_total_amount": 34.35
+}

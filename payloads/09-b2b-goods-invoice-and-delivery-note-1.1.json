@@ -1,0 +1,50 @@
+{
+  "invoice_type_code": "1.1",
+  "billing_book_id": "{{billing_book_id}}",
+  "payment_method_type": 1,
+  "net_total_amount": 1200.0,
+  "vat_total_amount": 288.0,
+  "total_amount": 1488.0,
+  "payable_total_amount": 1488.0,
+  "counterpart": {
+    "name": "ΠΕΛΑΤΗΣ Α.Ε.",
+    "country_code": "GR",
+    "vat": "123456783",
+    "city": "ΑΘΗΝΑ",
+    "street": "ΠΑΤΗΣΙΩΝ",
+    "number": "112",
+    "postal_code": "11257"
+  },
+  "invoice_lines": [
+    {
+      "line_number": 1,
+      "name": "Συσκευή δικτύου",
+      "code": "SKU-001",
+      "quantity": 2,
+      "quantity_type": 1,
+      "unit_price": 600.0,
+      "net_total_price": 1200.0,
+      "vat_rate": 24,
+      "vat_total": 288.0,
+      "subtotal": 1488.0,
+      "classification_category": "category1_1",
+      "classification_type": "E3_561_001"
+    }
+  ],
+  "delivery_detail": {
+    "dispatch_date": "{{dispatch_date}}",
+    "dispatch_time": "{{dispatch_time}}",
+    "vehicle_number": "ABC1234",
+    "purpose_of_movement": "1",
+    "issuer_of_movement": "ΚΑΤΑΣΤΗΜΑ",
+    "from_address": "ΕΡΜΟΥ",
+    "from_number": "12",
+    "from_city": "ΑΘΗΝΑ",
+    "from_zipcode": "10563",
+    "to_address": "ΠΑΤΗΣΙΩΝ",
+    "to_number": "112",
+    "to_city": "ΑΘΗΝΑ",
+    "to_zipcode": "11257"
+  },
+  "is_delivery_note": true
+}

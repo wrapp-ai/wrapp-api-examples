@@ -1,0 +1,33 @@
+{
+  "invoice_type_code": "1.1",
+  "billing_book_id": "{{billing_book_id}}",
+  "payment_method_type": 1,
+  "net_total_amount": 500.0,
+  "vat_total_amount": 120.0,
+  "total_amount": 620.0,
+  "payable_total_amount": 620.0,
+  "counterpart": {
+    "name": "ΠΕΛΑΤΗΣ Α.Ε.",
+    "country_code": "GR",
+    "vat": "123456783",
+    "city": "ΑΘΗΝΑ",
+    "street": "ΠΑΤΗΣΙΩΝ",
+    "number": "112",
+    "postal_code": "11257"
+  },
+  "invoice_lines": [
+    {
+      "line_number": 1,
+      "name": "Εμπορεύματα",
+      "quantity": 10,
+      "quantity_type": 1,
+      "unit_price": 50.0,
+      "net_total_price": 500.0,
+      "vat_rate": 24,
+      "vat_total": 120.0,
+      "subtotal": 620.0,
+      "classification_category": "category1_1",
+      "classification_type": "E3_561_001"
+    }
+  ]
+}

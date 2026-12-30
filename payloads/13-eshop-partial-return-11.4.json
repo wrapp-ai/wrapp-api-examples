@@ -1,0 +1,36 @@
+{
+  "invoice_type_code": "11.4",
+  "billing_book_id": "{{billing_book_id}}",
+  "payment_method_type": 3,
+  "correlated_invoices": [
+    "{{original_mark}}"
+  ],
+  "counterpart": {
+    "name": "Ιδιώτης πελάτης",
+    "country_code": "GR",
+    "city": "ΑΘΗΝΑ",
+    "street": "ΕΡΜΟΥ",
+    "number": "12",
+    "postal_code": "10563"
+  },
+  "invoice_lines": [
+    {
+      "line_number": 1,
+      "name": "Κερί σόγιας 200gr",
+      "code": "CNDL-SOY-200",
+      "quantity": 1,
+      "quantity_type": 1,
+      "unit_price": 12.5,
+      "vat_rate": 24,
+      "classification_category": "category1_1",
+      "classification_type": "E3_561_003",
+      "net_total_price": 12.5,
+      "vat_total": 3.0,
+      "subtotal": 15.5
+    }
+  ],
+  "net_total_amount": 12.5,
+  "vat_total_amount": 3.0,
+  "total_amount": 15.5,
+  "payable_total_amount": 15.5
+}
