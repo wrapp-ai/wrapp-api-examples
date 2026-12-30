@@ -5,7 +5,8 @@ to AADE myDATA.
 
 1. The source of truth is the OpenAPI spec, https://wrapp.ai/openapi.json, then
    https://wrapp.ai/api/documentation.md. If a file here disagrees with them, follow them.
-2. Start from the closest body in `payloads/` (the table is in `README.md`) and change the values. Do not
+2. Start from the closest body in `payloads/` (the table is in `README.md`) and change the values. For a whole
+   case (restaurant, e-shop, digital transport, vehicles) follow its page in `collections/`. Do not
    invent field names: the API ignores a field it does not know and lists it under `warnings`.
 3. Work on `https://staging.wrapp.ai/api/v1`. A document issued on production is a legal declaration to
    myDATA: never issue there unless the person you work for asked for that document.

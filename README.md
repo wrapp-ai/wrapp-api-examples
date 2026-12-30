@@ -93,67 +93,23 @@ Values that belong to your account are written as `{{slots}}`:
 | `{{original_mark}}` | The `my_data_mark` of the document you credit: `--var original_mark=...` (curl: `original_mark=...`) |
 | `{{pos_device_id}}` | `GET /pos_devices`, once you have registered a terminal: `--var pos_device_id=...`. On staging you need a test terminal, such as [Viva's demo POS app](https://developer.viva.com/getting-started/download-demo-pos-app/). `my_data_mark` stays empty until the customer pays, so read the document again |
 | `{{dispatch_date}}`, `{{dispatch_time}}` | Default to now in Greece. The date cannot be in the past |
-| `{{catering_table_id}}` | The `id` you get when you open a table, see the restaurant steps below |
+| `{{catering_table_id}}` | The `id` you get when you open a table, see [restaurants](collections/restaurant.md) |
 | `{{public_body_vat}}`, `{{aaht_code}}`, `{{adam}}`, `{{ada}}`, `{{due_date}}` | B2G only: the public body's VAT number, its contracting authority code (ΑΑΗΤ, Latin characters), the contract number (ΑΔΑΜ), the budget commitment (ΑΔΑ) and the payment date, such as `2027-02-28` |
 | `{{plate}}`, `{{invoice_id}}`, `{{carrier_vat}}`, `{{qr_url}}`, `{{receipt_mark}}` | In `flows/` only: the vehicle, the `id` of the delivery note, the carrier's VAT number (yours, if the truck is yours), the note's `my_data_qr_url`, and the `my_data_mark` of the receipt |
 
 Customer names, addresses and the VAT number `123456783` are placeholders. Use your customer's real
 details in your own calls.
 
-## 4. Digital transport, digital clientele and restaurants
+## 4. Collections: everything for your case
 
-These are not one document but a few calls in order. `python/call.py` makes any of them:
+| Collection | What you get |
+|---|---|
+| [Restaurants](collections/restaurant.md) | Tables, order slips and the receipt that closes them |
+| [E-shop](collections/eshop.md) | Orders, shipping, returns, OSS and exports |
+| [Digital transport (ψηφιακή διακίνηση)](collections/digital-transport.md) | Delivery notes, start of transport, courier pickup, delivery |
+| [Vehicles (ψηφιακό πελατολόγιο)](collections/vehicles.md) | Rentals, parking and car washes |
 
-```bash
-python3 python/call.py POST /digital_clienteles flows/digital-clientele/rental-1-open.json --var plate=ΙΚΤ1234
-```
-
-**There is no draft here**: a transport or clientele POST reaches myDATA at once. On production the script asks for `--live`.
-Every answer carries an `id`. Put it where the next path says `<id>`.
-
-### Digital transport of goods (ψηφιακή διακίνηση)
-
-First issue a delivery note, such as payload 11, 09 or 20. Then:
-
-| Who | Call | Body | What it does |
-|---|---|---|---|
-| Sender | `POST /digital_transports` | [sender-1](flows/digital-transport/sender-1-start.json) | Starts the transport with your own truck |
-| Sender | `POST /digital_transports/<id>/confirm_delivery` | [sender-2](flows/digital-transport/sender-2-delivered.json) | Everything was delivered |
-| Courier | `POST /digital_transports/pickup` | [carrier-1](flows/digital-transport/carrier-1-pickup.json) | Picks up someone else's goods, from the `my_data_qr_url` of their note |
-| Courier | `POST /digital_transports/<id>/confirm_delivery` | [carrier-2](flows/digital-transport/carrier-2-partial-delivery.json) | Only part was delivered |
-
-Before you read the status, and before each next step, call `POST /digital_transports/<id>/refresh` with no
-body. The recipient confirms from their own account.
-[13 full scenarios, with returns and rejections](https://wrapp.ai/en/resources/digital-delivery-note-mydata-api-json-examples).
-
-### Digital clientele for vehicles (ψηφιακό πελατολόγιο)
-
-For vehicle rentals, parking and car washes. Garages use the same calls.
-
-| Step | Call | Rental | Parking, car wash |
-|---|---|---|---|
-| 1. The vehicle comes in or goes out | `POST /digital_clienteles` | [rental-1](flows/digital-clientele/rental-1-open.json) | [parking-1](flows/digital-clientele/parking-1-open.json) |
-| 2. The service ends | `POST /digital_clienteles/<id>` | [rental-2](flows/digital-clientele/rental-2-complete.json) | [parking-2](flows/digital-clientele/parking-2-complete.json) |
-| 3. Link the receipt, such as payload 02 | `POST /digital_clienteles/<id>/correlate_by_mark` | [rental-3](flows/digital-clientele/rental-3-link-receipt.json) | the same body |
-
-[How the digital clientele works](https://wrapp.ai/en/resources/how-digital-clientele-works).
-
-### Restaurant tables and order slips (δελτία παραγγελίας)
-
-| Step | Call | Body |
-|---|---|---|
-| 1. Open the table | `POST /catering_tables/open_table` | [open-table](flows/restaurant/1-open-table.json), with `--var table=T12` |
-| 2. Send each order | `POST /invoices` | [21](payloads/21-restaurant-order-slip-8.6.json), with the table's `id` |
-| 3. The customer pays | `POST /invoices` | [22](payloads/22-restaurant-receipt-closes-order-slip-11.1.json), with the table's `id` and the `my_data_mark` of the order |
-| 4. Close the table | `POST /catering_tables/<id>/close` | none |
-
-Send steps 2 and 3 with the issue scripts:
-
-```bash
-python3 python/issue.py payloads/21-restaurant-order-slip-8.6.json --issue --var catering_table_id=<id>
-```
-
-A receipt can close several orders: list all their marks in `correlated_invoices`.
+Some of them take several calls in order. The steps are in `flows/` and `python/call.py` sends them.
 
 ## Five things that save you time
 

@@ -93,67 +93,23 @@ bash curl/issue.sh payloads/01-retail-goods-11.1.json --issue
 | `{{original_mark}}` | Το `my_data_mark` του παραστατικού που πιστώνεις: `--var original_mark=...` (στο curl: `original_mark=...`) |
 | `{{pos_device_id}}` | `GET /pos_devices`, αφού δηλώσεις τερματικό: `--var pos_device_id=...`. Στο staging χρειάζεσαι δοκιμαστικό τερματικό, όπως το [demo POS app της Viva](https://developer.viva.com/getting-started/download-demo-pos-app/). Το `my_data_mark` μένει κενό μέχρι να πληρώσει ο πελάτης, οπότε διάβασε ξανά το παραστατικό |
 | `{{dispatch_date}}`, `{{dispatch_time}}` | Αν δεν τα δώσεις, μπαίνει η τρέχουσα ώρα Ελλάδας. Η ημερομηνία δεν μπορεί να είναι παλιά |
-| `{{catering_table_id}}` | Το `id` που παίρνεις όταν ανοίγεις τραπέζι, δες τα βήματα της εστίασης πιο κάτω |
+| `{{catering_table_id}}` | Το `id` που παίρνεις όταν ανοίγεις τραπέζι, δες την [εστίαση](collections/restaurant.el.md) |
 | `{{public_body_vat}}`, `{{aaht_code}}`, `{{adam}}`, `{{ada}}`, `{{due_date}}` | Μόνο για B2G: το ΑΦΜ του φορέα, ο κωδικός ΑΑΗΤ (με λατινικούς χαρακτήρες), ο ΑΔΑΜ της σύμβασης, ο ΑΔΑ της ανάληψης υποχρέωσης και η ημερομηνία πληρωμής, όπως `2027-02-28` |
 | `{{plate}}`, `{{invoice_id}}`, `{{carrier_vat}}`, `{{qr_url}}`, `{{receipt_mark}}` | Μόνο στο `flows/`: το όχημα, το `id` του δελτίου, το ΑΦΜ του μεταφορέα (το δικό σου, αν το φορτηγό είναι δικό σου), το `my_data_qr_url` του δελτίου και το `my_data_mark` της απόδειξης |
 
 Τα ονόματα πελατών, οι διευθύνσεις και το ΑΦΜ `123456783` είναι ενδεικτικά. Στις δικές σου κλήσεις βάλε τα
 πραγματικά στοιχεία του πελάτη σου.
 
-## 4. Ψηφιακή διακίνηση, ψηφιακό πελατολόγιο και εστίαση
+## 4. Συλλογές: όλα όσα χρειάζεσαι για την περίπτωσή σου
 
-Εδώ δεν στέλνεις ένα παραστατικό αλλά μερικές κλήσεις με τη σειρά. Το `python/call.py` τις κάνει όλες:
+| Συλλογή | Τι θα βρεις |
+|---|---|
+| [Εστίαση](collections/restaurant.el.md) | Τραπέζια, δελτία παραγγελίας και η απόδειξη που τα κλείνει |
+| [E-shop](collections/eshop.el.md) | Παραγγελίες, αποστολές, επιστροφές, OSS και εξαγωγές |
+| [Ψηφιακή διακίνηση](collections/digital-transport.el.md) | Δελτία αποστολής, έναρξη διακίνησης, παραλαβή από courier, παράδοση |
+| [Οχήματα (ψηφιακό πελατολόγιο)](collections/vehicles.el.md) | Ενοικιάσεις, πάρκινγκ και πλυντήρια |
 
-```bash
-python3 python/call.py POST /digital_clienteles flows/digital-clientele/rental-1-open.json --var plate=ΙΚΤ1234
-```
-
-**Εδώ δεν υπάρχει πρόχειρο**: κάθε POST διακίνησης ή πελατολογίου φτάνει αμέσως στο myDATA. Στην παραγωγή το script ζητά `--live`.
-Κάθε απάντηση έχει ένα `id`. Βάλε το εκεί που το επόμενο path γράφει `<id>`.
-
-### Ψηφιακή διακίνηση
-
-Πρώτα εκδίδεις δελτίο αποστολής, όπως τα 11, 09 ή 20. Μετά:
-
-| Ποιος | Κλήση | JSON | Τι κάνει |
-|---|---|---|---|
-| Αποστολέας | `POST /digital_transports` | [sender-1](flows/digital-transport/sender-1-start.json) | Ξεκινά τη διακίνηση με δικό σου φορτηγό |
-| Αποστολέας | `POST /digital_transports/<id>/confirm_delivery` | [sender-2](flows/digital-transport/sender-2-delivered.json) | Παραδόθηκαν όλα |
-| Courier | `POST /digital_transports/pickup` | [carrier-1](flows/digital-transport/carrier-1-pickup.json) | Παραλαμβάνει αγαθά άλλου, με το `my_data_qr_url` του δελτίου του |
-| Courier | `POST /digital_transports/<id>/confirm_delivery` | [carrier-2](flows/digital-transport/carrier-2-partial-delivery.json) | Παραδόθηκε μόνο ένα μέρος |
-
-Πριν διαβάσεις την κατάσταση, και πριν από κάθε επόμενο βήμα, κάλεσε `POST /digital_transports/<id>/refresh`
-χωρίς body. Ο παραλήπτης επιβεβαιώνει από τον δικό του λογαριασμό.
-[13 πλήρη σενάρια, με επιστροφές και απορρίψεις](https://wrapp.ai/el/resources/paradeigmata-json-psifiaki-diakinisi-mydata-api).
-
-### Ψηφιακό πελατολόγιο οχημάτων
-
-Για ενοικιάσεις οχημάτων, πάρκινγκ και πλυντήρια. Τα συνεργεία χρησιμοποιούν τις ίδιες κλήσεις.
-
-| Βήμα | Κλήση | Ενοικίαση | Πάρκινγκ, πλυντήριο |
-|---|---|---|---|
-| 1. Το όχημα μπαίνει ή παραδίδεται | `POST /digital_clienteles` | [rental-1](flows/digital-clientele/rental-1-open.json) | [parking-1](flows/digital-clientele/parking-1-open.json) |
-| 2. Η υπηρεσία ολοκληρώνεται | `POST /digital_clienteles/<id>` | [rental-2](flows/digital-clientele/rental-2-complete.json) | [parking-2](flows/digital-clientele/parking-2-complete.json) |
-| 3. Συνδέεις την απόδειξη, όπως η 02 | `POST /digital_clienteles/<id>/correlate_by_mark` | [rental-3](flows/digital-clientele/rental-3-link-receipt.json) | το ίδιο JSON |
-
-[Πώς λειτουργεί το ψηφιακό πελατολόγιο](https://wrapp.ai/el/resources/pos-leitourgei-to-psifiako-pelatologio).
-
-### Τραπέζια και δελτία παραγγελίας εστίασης
-
-| Βήμα | Κλήση | JSON |
-|---|---|---|
-| 1. Ανοίγεις το τραπέζι | `POST /catering_tables/open_table` | [open-table](flows/restaurant/1-open-table.json), με `--var table=T12` |
-| 2. Στέλνεις κάθε παραγγελία | `POST /invoices` | [21](payloads/21-restaurant-order-slip-8.6.json), με το `id` του τραπεζιού |
-| 3. Ο πελάτης πληρώνει | `POST /invoices` | [22](payloads/22-restaurant-receipt-closes-order-slip-11.1.json), με το `id` του τραπεζιού και το `my_data_mark` της παραγγελίας |
-| 4. Κλείνεις το τραπέζι | `POST /catering_tables/<id>/close` | κανένα |
-
-Τα βήματα 2 και 3 γίνονται με τα scripts έκδοσης:
-
-```bash
-python3 python/issue.py payloads/21-restaurant-order-slip-8.6.json --issue --var catering_table_id=<id>
-```
-
-Μια απόδειξη μπορεί να κλείσει πολλές παραγγελίες: βάλε όλα τα ΜΑΡΚ τους στο `correlated_invoices`.
+Κάποιες θέλουν πολλές κλήσεις με τη σειρά. Τα βήματα είναι στο `flows/` και τα στέλνει το `python/call.py`.
 
 ## Πέντε πράγματα που σου γλιτώνουν χρόνο
 
