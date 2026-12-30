@@ -1,0 +1,6 @@
+{
+  "entry_completion": true,
+  "amount": 10.0,
+  "invoice_kind": "receipt",
+  "provided_service_category": "by_price_list"
+}

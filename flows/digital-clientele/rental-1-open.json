@@ -1,0 +1,7 @@
+{
+  "client_service_type": "rental",
+  "branch": "0",
+  "vehicle_registration_number": "{{plate}}",
+  "vehicle_movement_purpose": "vmp_rental",
+  "is_diff_veh_pickup_location": false
+}

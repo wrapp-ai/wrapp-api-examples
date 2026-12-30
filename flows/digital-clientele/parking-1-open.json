@@ -1,0 +1,6 @@
+{
+  "client_service_type": "parkingcarwash",
+  "branch": "0",
+  "vehicle_registration_number": "{{plate}}",
+  "mixed_service": false
+}
