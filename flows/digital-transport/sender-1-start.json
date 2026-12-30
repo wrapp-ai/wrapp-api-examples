@@ -1,0 +1,6 @@
+{
+  "invoice_id": "{{invoice_id}}",
+  "vehicle_number": "{{plate}}",
+  "transport_type": 2,
+  "carrier_vat_number": "{{carrier_vat}}"
+}

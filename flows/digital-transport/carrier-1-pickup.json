@@ -1,0 +1,5 @@
+{
+  "qr_url": "{{qr_url}}",
+  "vehicle_number": "{{plate}}",
+  "transport_type": 1
+}
